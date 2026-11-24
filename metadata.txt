@@ -1,11 +1,16 @@
 [general]
-name=Hayabusa2 Data Scope Dev
+name=JLPEDA Planetary Tools for QGIS
 qgisMinimumVersion=3.40
-description=Visualize, measure, convert, and analyze Hayabusa2 small-body observation data in QGIS.
+description=Visualize, measure, convert, and analyze planetary observation data in QGIS.
 version=1.0
-author=Japan Aerospace Exploration Agency (JAXA) 
+author=Mayumi Ichikawa, Eri Tatsumi, Naru Hirata, and the JAXA Hayabusa2# International Visibility Enhancement Project team
 email=z-hyb2visibility@ml.jaxa.jp
-about=Hayabusa2 Data Scope integrates small-body data analysis workflows into QGIS. It provides tools for 3D visualization, measurement, spectrum analysis, TIR analysis, clustering, PCA, raster creation, and data format conversion for irregularly shaped small bodies such as Ryugu and Bennu. Developed under the JAXA Hayabusa2# International Visibility Enhancement Project, the plugin incorporates technologies developed through collaborative research between JAXA and ARC-Space at the University of Aizu, Distinctive Joint Research Center supported by MEXT Grant Number JPMXP0619217839/JPMXP0622717003/JPMXP0723830458. Implementation was carried out by Northern System Service Co., Ltd.
+about=JLPEDA Planetary Tools for QGIS integrates planetary observation data analysis workflows into QGIS.
+    It provides tools for 3D visualization, measurement, spectral analysis, TIR analysis, clustering, PCA, raster creation, and data format conversion, with a particular focus on irregularly shaped planetary bodies, including asteroids and natural satellites.
+    Originally developed under the JAXA Hayabusa2# International Visibility Enhancement Project, the plugin incorporates technologies developed through collaborative research between JAXA and ARC-Space at the University of Aizu, a Distinctive Joint Research Center supported by MEXT Grant Numbers JPMXP0619217839, JPMXP0622717003, and JPMXP0723830458.
+    Implementation was carried out by Northern System Service Co., Ltd.
+    Related publication: Ichikawa et al. (2025), "Development of GIS Products and Analysis Plugins for Hayabusa2 Observational Data," EPSC-DPS Joint Meeting 2025. https://doi.org/10.5194/epsc-dps2025-144
+    Copyright (C) 2026 Japan Aerospace Exploration Agency (JAXA).
 homepage=https://hayabusa2visibility.jaxa.jp/wp-hyb2vis/
-tracker=https://github.com/JLPEDA/qgis_plugin/issues
-repository=https://github.com/JLPEDA/qgis_plugin
+tracker=https://github.com/JLPEDA/planetary-tools-qgis/issues
+repository=https://github.com/JLPEDA/planetary-tools-qgis
