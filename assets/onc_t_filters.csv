@@ -1,0 +1,8 @@
+no,filter,center_wavelength_um,bandwidth_nm,note
+1,ul,0.40,40,UV-visible boundary / space weathering
+2,b,0.48,30,Blue
+3,v,0.55,30,Visible standard
+4,Na,0.59,10,Na D line narrow-band
+5,w,0.70,30,0.7um absorption band (hydrated minerals)
+6,x,0.86,40,Near infrared
+7,p,0.95,60,Near infrared

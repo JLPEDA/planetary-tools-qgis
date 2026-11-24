@@ -1,0 +1,11 @@
+[general]
+name=Hayabusa2 Data Scope Dev
+qgisMinimumVersion=3.40
+description=Visualize, measure, convert, and analyze Hayabusa2 small-body observation data in QGIS.
+version=1.0
+author=Japan Aerospace Exploration Agency (JAXA) 
+email=z-hyb2visibility@ml.jaxa.jp
+about=Hayabusa2 Data Scope integrates small-body data analysis workflows into QGIS. It provides tools for 3D visualization, measurement, spectrum analysis, TIR analysis, clustering, PCA, raster creation, and data format conversion for irregularly shaped small bodies such as Ryugu and Bennu. Developed under the JAXA Hayabusa2# International Visibility Enhancement Project, the plugin incorporates technologies developed through collaborative research between JAXA and ARC-Space at the University of Aizu, Distinctive Joint Research Center supported by MEXT Grant Number JPMXP0619217839/JPMXP0622717003/JPMXP0723830458. Implementation was carried out by Northern System Service Co., Ltd.
+homepage=https://hayabusa2visibility.jaxa.jp/wp-hyb2vis/
+tracker=https://github.com/JLPEDA/qgis_plugin/issues
+repository=https://github.com/JLPEDA/qgis_plugin

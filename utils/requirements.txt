@@ -1,0 +1,23 @@
+pyvista==0.46.3
+pyvistaqt==0.11.3
+vtk==9.5.1
+numpy==1.26.4
+pandas==2.2.3
+shapely==2.0.6
+scipy==1.14.1; python_version >= "3.10"
+scipy==1.13.1; python_version < "3.10"
+pyproj==3.7.0; python_version >= "3.10"
+pyproj==3.6.1; python_version < "3.10"
+geopandas==1.0.1
+fiona==1.10.1
+rasterio==1.4.3
+matplotlib==3.9.2
+PyQtWebEngine==5.15.6
+astropy==7.2.0; python_version >= "3.11"
+astropy==6.0.1; python_version < "3.11"
+trimesh==4.12.2
+embreex>=4.4.0; sys_platform != "darwin"
+embreex>=2.17.7.post7; sys_platform == "darwin"
+rtree==1.4.1
+spiceypy==6.0.0
+pyclustering==0.10.1.2
