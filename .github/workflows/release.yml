@@ -1,0 +1,29 @@
+name: Release QGIS Plugin
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create QGIS-compatible zip
+        run: |
+          PLUGIN_NAME="planetary_tools_qgis"
+          mkdir -p tmp/$PLUGIN_NAME
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='README.md' \
+            --exclude='LICENSE' \
+            ./ tmp/$PLUGIN_NAME/
+          cd tmp
+          zip -r ../${PLUGIN_NAME}.zip $PLUGIN_NAME/
+
+      - name: Upload zip to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: planetary_tools_qgis.zip
