@@ -2,7 +2,7 @@
 name=JLPEDA Planetary Tools for QGIS
 qgisMinimumVersion=3.40
 description=Visualize, measure, convert, and analyze planetary observation data in QGIS.
-version=1.0
+version=1.0.0
 author=Mayumi Ichikawa, Eri Tatsumi, Naru Hirata, and the JAXA Hayabusa2# International Visibility Enhancement Project team
 email=z-hyb2visibility@ml.jaxa.jp
 about=JLPEDA Planetary Tools for QGIS integrates planetary observation data analysis workflows into QGIS.
