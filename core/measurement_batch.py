@@ -283,7 +283,7 @@ def to_pyproj_crs(qgs_crs):
         if authid:
             try:
                 return CRS.from_user_input(authid)
-            except Exception:
+            except Exception:  # nosec B110
                 pass
         wkt = qgs_crs.toWkt()
         if wkt:

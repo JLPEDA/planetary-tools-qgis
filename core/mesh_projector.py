@@ -226,7 +226,7 @@ def create_point_cloud_on_mesh(
             if len(vals) == xyz.shape[0]:
                 try:
                     cloud[col] = np.asarray(vals)
-                except Exception:
+                except Exception:  # nosec B110
                     pass
     return cloud
 

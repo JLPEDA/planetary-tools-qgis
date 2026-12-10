@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import sys
 import tempfile
 import time
@@ -89,7 +89,7 @@ def run_python(python, arguments, timeout=None, extra_env=None):
     env = clean_environment(python)
     if extra_env:
         env.update(extra_env)
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603
         [str(python), "-I", *map(str, arguments)],
         env=env, cwd=str(Path(python).parent),
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,

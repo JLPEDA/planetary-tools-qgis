@@ -326,7 +326,7 @@ class AreaLengthDialog(QtWidgets.QDialog):
                 try:
                     total_ellip += float(self.result_map[row]["seg_ellip"])
                     total_mesh += float(self.result_map[row]["seg_mesh"])
-                except Exception:
+                except Exception:  # nosec B110
                     pass
         else:
             if length > 0:

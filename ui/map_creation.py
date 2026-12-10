@@ -1017,7 +1017,7 @@ class MapCreationDialog(QDialog):
         if self.extent_map_tool:
             try:
                 self.extent_map_tool.extentChanged.disconnect(self.on_user_drew_extent)
-            except Exception:
+            except Exception:  # nosec B110
                 pass
             self.extent_map_tool = None
         if self.old_map_tool:

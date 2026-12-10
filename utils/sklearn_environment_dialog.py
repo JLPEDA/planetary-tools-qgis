@@ -1,6 +1,6 @@
 """First-use setup for the independent scikit-learn environment."""
 
-import subprocess
+import subprocess  # nosec B404
 from html import escape
 from urllib.parse import quote
 

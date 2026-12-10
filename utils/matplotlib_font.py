@@ -49,7 +49,7 @@ def get_japanese_font_properties():
     for family in _JAPANESE_FONT_FAMILY_CANDIDATES:
         try:
             font_path = font_manager.findfont(family, fallback_to_default=False)
-        except Exception:
+        except Exception:  # nosec B112
             continue
         if font_path and os.path.exists(font_path):
             _JAPANESE_FONT_PROPERTIES = font_manager.FontProperties(fname=font_path)

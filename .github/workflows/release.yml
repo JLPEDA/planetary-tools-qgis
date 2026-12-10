@@ -2,7 +2,14 @@ name: Release QGIS Plugin
 
 on:
   release:
-    types: [created]
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PLUGIN_NAME: planetary_tools_qgis
 
 jobs:
   build:
@@ -10,20 +17,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create QGIS-compatible zip
+      # Same scanners plugins.qgis.org runs after upload
+      - name: Security scan (Bandit / detect-secrets)
         run: |
-          PLUGIN_NAME="planetary_tools_qgis"
-          mkdir -p tmp/$PLUGIN_NAME
-          rsync -av \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='README.md' \
-            --exclude='LICENSE' \
-            ./ tmp/$PLUGIN_NAME/
-          cd tmp
-          zip -r ../${PLUGIN_NAME}.zip $PLUGIN_NAME/
+          pip install bandit detect-secrets
+          bandit -r . -x ./.github
+          detect-secrets scan . > /tmp/secrets.json
+          python -c "import json,sys; r=json.load(open('/tmp/secrets.json'))['results']; print(r); sys.exit(1 if r else 0)"
 
-      - name: Upload zip to Release
-        uses: softprops/action-gh-release@v1
+      # Package folder must be a valid Python identifier (no hyphens),
+      # and metadata.txt, __init__.py, LICENSE are mandatory inside it.
+      - name: Build plugin zip
+        run: |
+          git archive --format=zip --prefix="${PLUGIN_NAME}/" -o "${PLUGIN_NAME}.zip" HEAD
+          unzip -l "${PLUGIN_NAME}.zip"
+          for f in metadata.txt __init__.py LICENSE; do
+            unzip -l "${PLUGIN_NAME}.zip" | grep -q " ${PLUGIN_NAME}/${f}$" \
+              || { echo "::error::${f} missing from zip"; exit 1; }
+          done
+
+      - name: Check tag matches metadata version
+        if: github.event_name == 'release'
+        run: |
+          META=$(grep -E '^version=' metadata.txt | cut -d= -f2 | tr -d '\r ')
+          TAG="${GITHUB_REF_NAME#v}"
+          [ "$META" = "$TAG" ] || { echo "::error::tag ${TAG} != metadata version ${META}"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
         with:
-          files: planetary_tools_qgis.zip
+          name: ${{ env.PLUGIN_NAME }}
+          path: ${{ env.PLUGIN_NAME }}.zip
+
+      - name: Attach zip to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PLUGIN_NAME }}.zip

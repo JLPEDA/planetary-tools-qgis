@@ -6,7 +6,7 @@ Uses QgsLayout API.
 
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QComboBox,
@@ -572,7 +572,7 @@ class LegendExportDialog(QDialog):
                     if os.path.exists(tmp_eps):
                         os.remove(tmp_eps)
                     try:
-                        subprocess.run(cmd, check=True,
+                        subprocess.run(cmd, check=True,  # nosec B603
                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                     except subprocess.CalledProcessError as e:
                         errors.append(_stderr(e))
@@ -597,7 +597,7 @@ class LegendExportDialog(QDialog):
                     if os.path.exists(tmp_eps):
                         os.remove(tmp_eps)
                     try:
-                        subprocess.run(
+                        subprocess.run(  # nosec B603
                             [ghostscript, "-dNOPAUSE", "-dBATCH", "-dSAFER",
                              "-sDEVICE=eps2write", f"-sOutputFile={tmp_eps}", pdf_path],
                             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)

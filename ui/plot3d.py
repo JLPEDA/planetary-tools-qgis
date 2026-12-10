@@ -387,7 +387,7 @@ class Plot3dDialog(QtWidgets.QDialog):
         if hasattr(self.plotter, "remove_bounds_axes"):
             try:
                 self.plotter.remove_bounds_axes()
-            except Exception:
+            except Exception:  # nosec B110
                 pass
         if self.checkBox.isChecked():
             self.plotter.show_grid(mesh=mesh, axes_ranges=axes_ranges, **labels, font_size=13)

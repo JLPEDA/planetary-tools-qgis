@@ -22,13 +22,13 @@ DOWNLOAD_ROOT = f"https://github.com/astral-sh/python-build-standalone/releases/
 DISTRIBUTIONS = {
     ("win32", "x86_64"): (
         "x86_64-pc-windows-msvc",
-        "7c45c9622400d578709a9b2cddbe8124cc21d382409d9f13406d706d28e31b14"),
+        "7c45c9622400d578709a9b2cddbe8124cc21d382409d9f13406d706d28e31b14"),  # pragma: allowlist secret
     ("darwin", "x86_64"): (
         "x86_64-apple-darwin",
-        "65b195c9cedc1fef6767f044f9822069adbd1bd9204d424ece4628776fdc04bb"),
+        "65b195c9cedc1fef6767f044f9822069adbd1bd9204d424ece4628776fdc04bb"),  # pragma: allowlist secret
     ("darwin", "arm64"): (
         "aarch64-apple-darwin",
-        "81a359f1cfadd4da11766534c5913791cea55f26e1bb902cacd2a531bb1e4b2b"),
+        "81a359f1cfadd4da11766534c5913791cea55f26e1bb902cacd2a531bb1e4b2b"),  # pragma: allowlist secret
 }
 
 

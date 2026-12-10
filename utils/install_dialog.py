@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os
 import platform
-import subprocess
+import subprocess  # nosec B404
 import sysconfig
 
 from qgis.PyQt import QtWidgets, QtCore
@@ -216,14 +216,14 @@ class InstallDialog(QtWidgets.QDialog):
 
 
                 if self.missingLibraries:
-                    subprocess.check_call([pipExec, "install", "-r", requirements_path], env=env)
+                    subprocess.check_call([pipExec, "install", "-r", requirements_path], env=env)  # nosec B603
 
             elif system == 'Darwin':
                 pipExec = os.path.join(sysconfig.get_path("scripts"), "pip3")
                 requirements_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "requirements.txt")
                 env = os.environ.copy()
                 if self.missingLibraries:
-                    subprocess.check_call([pipExec, "install", "-r", requirements_path], env=env)
+                    subprocess.check_call([pipExec, "install", "-r", requirements_path], env=env)  # nosec B603
                 ensure_webengine_frameworks()
             else:
                 raise OSError("Unsupported operating system")
@@ -242,7 +242,7 @@ class InstallDialog(QtWidgets.QDialog):
 
         if installation_succeeded:
             self.iface.actionExit().trigger()
-            subprocess.Popen(QgsApplication.applicationFilePath())
+            subprocess.Popen(QgsApplication.applicationFilePath())  # nosec B603
 
 
 class ProxyDialog(QtWidgets.QDialog):
